@@ -3,11 +3,21 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import Home from "@/pages/Home";
 import "@/css/index.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { ComponentsIndex } from "@/pages/Components";
+import { ComponentPage } from "@/pages/ComponentsPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
+  },
+  {
+    path: "/components",
+    element: <ComponentsIndex />,
+  },
+  {
+    path: "/components/:slug",
+    element: <ComponentPage />,
   },
 ]);
 

@@ -13,23 +13,25 @@ export const switchVariants = cva([
 
 export const switchThumbVariants = cva(
   [
-    "absolute left-[2px] z-10 flex items-center justify-center rounded-full!",
-    "transition-[width,height,transform,background-color] duration-150 motion-reduce:transition-none",
-    "group-data-checked:translate-x-5 group-active:h-7 group-active:w-7",
+    // anchor by center: 14px from the track's inner-left = 16px from the outer edge
+    "absolute top-1/2 left-3.5 z-10 flex items-center justify-center rounded-full!",
+    "-translate-x-1/2 -translate-y-1/2",
+    "transition-[width,height,translate,background-color] duration-150 motion-reduce:transition-none",
+    // checked: center moves 20px right
+    "group-data-checked:translate-x-[calc(-50%+20px)]",
+    // pressed: grows in place
+    "group-active:size-7 group-data-checked:group-active:size-7",
     "group-data-disabled:bg-on-surface/38",
   ],
   {
     variants: {
       iconMode: {
-        none: [
-          "h-4 w-4 bg-outline",
-          "group-data-checked:h-6 group-data-checked:w-6 group-data-checked:bg-on-primary",
-        ],
+        none: ["size-4 bg-outline", "group-data-checked:size-6 group-data-checked:bg-on-primary"],
         checked: [
-          "h-4 w-4 bg-outline",
-          "group-data-checked:h-6 group-data-checked:w-6 group-data-checked:bg-on-primary",
+          "size-4 bg-outline",
+          "group-data-checked:size-6 group-data-checked:bg-on-primary",
         ],
-        both: "h-6 w-6 bg-on-surface-variant group-data-checked:bg-on-primary",
+        both: "size-6 bg-on-surface-variant group-data-checked:bg-on-primary",
       },
     },
     defaultVariants: {

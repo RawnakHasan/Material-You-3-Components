@@ -67,18 +67,14 @@ export default function SwitchesPage() {
               <div className="flex min-h-56 flex-col justify-between gap-6 bg-surface p-7">
                 <span className="text-sm text-on-surface-variant">Without icons</span>
                 <div className="flex items-center justify-center gap-8">
-                  <Switch aria-label="Wi-Fi off" thumbClassName="left-1" />
+                  <Switch aria-label="Wi-Fi off" />
                   <Switch aria-label="Wi-Fi on" defaultChecked />
                 </div>
               </div>
               <div className="flex min-h-56 flex-col justify-between gap-6 bg-surface p-7">
                 <span className="text-sm text-on-surface-variant">Checked icon</span>
                 <div className="flex items-center justify-center gap-8">
-                  <Switch
-                    aria-label="Checked icon off"
-                    checkedIcon={<Check />}
-                    thumbClassName="left-1"
-                  />
+                  <Switch aria-label="Checked icon off" checkedIcon={<Check />} />
                   <Switch aria-label="Checked icon on" checkedIcon={<Check />} defaultChecked />
                 </div>
               </div>

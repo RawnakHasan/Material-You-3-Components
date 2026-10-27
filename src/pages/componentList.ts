@@ -11,4 +11,10 @@ export const componentList = [
     category: "Actions",
     description: "Related actions with shared sizing and connected states.",
   },
+  {
+    slug: "icon-buttons",
+    title: "Icon buttons",
+    category: "Actions",
+    description: "Compact actions represented by a single icon.",
+  },
 ] as const;

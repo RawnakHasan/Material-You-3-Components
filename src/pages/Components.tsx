@@ -1,25 +1,135 @@
-import { ArrowUpRight, Blocks } from "lucide-react";
+import { ArrowUpRight, Blocks, ImageIcon, Settings } from "lucide-react";
 import { Link } from "react-router";
-
+import { cn } from "@/lib/utils";
+import { dialogSlots, dialogVariants } from "@/components/ui/Dialog/variant";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { Button } from "@/components/ui/Button";
 import { componentList } from "@/pages/componentList";
+import { ButtonGroup } from "@/components/ui/ButtonGroup";
+import { SegmentedButton, SegmentedButtonGroup } from "@/components/ui/SegmentedButton";
+import { IconButton } from "@/components/ui/IconButton";
+import { SplitButton, SplitButtonItem } from "@/components/ui/SplitButton";
+import { Slider } from "@/components/ui/Slider";
+import { Switch } from "@/components/ui/Switch";
+import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
+import { Card, CardMedia, CardSubhead, CardTitle } from "@/components/ui/Card";
+import { DialogActions } from "@/components/ui/Dialog";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/Tabs";
 
 type ComponentSlug = (typeof componentList)[number]["slug"];
+
+type Category = (typeof componentList)[number]["category"];
 
 function Preview({ slug }: { slug: ComponentSlug }) {
   switch (slug) {
     case "buttons":
       return <Button size="xs">Action</Button>;
+    case "button-groups":
+      return (
+        <ButtonGroup size="xs" aria-label="Button group preview">
+          <Button variant="tonal" size="xs">
+            One
+          </Button>
+          <Button variant="tonal" size="xs">
+            Two
+          </Button>
+        </ButtonGroup>
+      );
+    case "segmented-buttons":
+      return (
+        <SegmentedButtonGroup aria-label="Preview view">
+          <SegmentedButton value="list">List</SegmentedButton>
+          <SegmentedButton value="grid">Grid</SegmentedButton>
+        </SegmentedButtonGroup>
+      );
+    case "icon-buttons":
+      return (
+        <IconButton size="xs" aria-label="Settings preview">
+          <Settings />
+        </IconButton>
+      );
+    case "split-buttons":
+      return (
+        <SplitButton
+          size="xs"
+          menuLabel="More preview actions"
+          menu={<SplitButtonItem>More</SplitButtonItem>}
+        >
+          Save
+        </SplitButton>
+      );
+    case "sliders":
+      return (
+        <div className="w-40">
+          <Slider aria-label="Slider preview" size="xs" defaultValue={45} />
+        </div>
+      );
+    case "switches":
+      return <Switch aria-label="Switch preview" defaultChecked />;
+    case "loading-indicator":
+      return <LoadingIndicator size={40} aria-label="Loading indicator preview" />;
+    case "cards":
+      return (
+        <Card className="w-44">
+          <CardMedia className="aspect-auto h-20 [&_svg]:size-6">
+            <ImageIcon />
+          </CardMedia>
+          <CardTitle className="px-3 pt-2 text-sm leading-5 first:pt-3">Card title</CardTitle>
+          <CardSubhead className="px-3 pb-3 text-xs leading-4">Supporting text</CardSubhead>
+        </Card>
+      );
+    case "dialogs":
+      return (
+        <div
+          aria-hidden="true"
+          className={cn(dialogVariants(), "pointer-events-none relative w-64 max-w-full")}
+        >
+          <div className={dialogSlots.title}>Discard draft?</div>
+          <div className={dialogSlots.description}>Your changes will be lost.</div>
+          <DialogActions>
+            <Button variant="text" size="xs" tabIndex={-1}>
+              Cancel
+            </Button>
+            <Button variant="text" size="xs" tabIndex={-1}>
+              Discard
+            </Button>
+          </DialogActions>
+        </div>
+      );
+    case "tabs":
+      return (
+        <Tabs defaultValue="one" className="w-48">
+          <TabsList>
+            <TabsTab value="one">One</TabsTab>
+            <TabsTab value="two">Two</TabsTab>
+          </TabsList>
+          <TabsPanel value="one" className="p-2 text-xs text-on-surface-variant">
+            First panel
+          </TabsPanel>
+          <TabsPanel value="two" className="p-2 text-xs text-on-surface-variant">
+            Second panel
+          </TabsPanel>
+        </Tabs>
+      );
+    default:
+      return (
+        <div className="rounded-full border border-outline-variant bg-surface-container px-3 py-1 text-sm text-on-surface-variant">
+          Preview
+        </div>
+      );
   }
 }
 
+const tallPreviews = new Set<string>(["cards", "dialogs"]);
+
 export const ComponentsIndex = () => {
   const categories = [...new Set(componentList.map((component) => component.category))];
-  const categoryStyles = {
+  const categoryStyles: Record<Category, string> = {
     Actions: "bg-primary-container text-on-primary-container",
     Inputs: "bg-secondary-container text-on-secondary-container",
     Feedback: "bg-tertiary-container text-on-tertiary-container",
+    Containment: "bg-surface-container-high text-on-surface",
+    Navigation: "bg-primary/10 text-primary",
   };
 
   return (
@@ -113,7 +223,9 @@ export const ComponentsIndex = () => {
                         <ArrowUpRight className="size-4 text-on-surface-variant transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                       </div>
                       <div
-                        className={`my-4 grid min-h-32 flex-1 place-items-center border-y border-outline-variant/30 px-4 ${categoryStyles[component.category]}`}
+                        className={`my-4 grid flex-1 place-items-center border-y border-outline-variant/30 px-4 py-6 ${
+                          tallPreviews.has(component.slug) ? "min-h-56" : "min-h-32"
+                        } ${categoryStyles[component.category]}`}
                       >
                         <Preview slug={component.slug} />
                       </div>

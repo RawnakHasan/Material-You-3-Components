@@ -17,4 +17,10 @@ export const componentList = [
     category: "Actions",
     description: "Compact actions represented by a single icon.",
   },
+  {
+    slug: "loading-indicator",
+    title: "Loading indicator",
+    category: "Feedback",
+    description: "Show progress with a morphing Material shape.",
+  },
 ] as const;

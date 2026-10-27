@@ -11,6 +11,7 @@ import SwitchesPage from "@/pages/ComponentsPage/switches";
 import CardsPage from "@/pages/ComponentsPage/cards";
 import DialogsPage from "@/pages/ComponentsPage/dialog";
 import TabsPage from "@/pages/ComponentsPage/tabs";
+import TextFieldsPage from "@/pages/ComponentsPage/text-fields";
 
 const pages = {
   buttons: ButtonsPage,
@@ -24,6 +25,7 @@ const pages = {
   cards: CardsPage,
   dialogs: DialogsPage,
   tabs: TabsPage,
+  "text-fields": TextFieldsPage,
 } as const;
 
 export function ComponentPage() {

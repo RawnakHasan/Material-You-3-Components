@@ -65,4 +65,10 @@ export const componentList = [
     category: "Navigation",
     description: "Organize content across related views.",
   },
+  {
+    slug: "text-fields",
+    title: "Text fields",
+    category: "Inputs",
+    description: "Let people enter and edit text, filled or outlined.",
+  },
 ] as const;

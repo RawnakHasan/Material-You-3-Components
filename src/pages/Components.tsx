@@ -15,6 +15,7 @@ import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
 import { Card, CardMedia, CardSubhead, CardTitle } from "@/components/ui/Card";
 import { DialogActions } from "@/components/ui/Dialog";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/Tabs";
+import { TextField } from "@/components/ui/TextField";
 
 type ComponentSlug = (typeof componentList)[number]["slug"];
 
@@ -110,6 +111,12 @@ function Preview({ slug }: { slug: ComponentSlug }) {
             Second panel
           </TabsPanel>
         </Tabs>
+      );
+    case "text-fields":
+      return (
+        <div className="w-52">
+          <TextField variant="outlined" label="Label" defaultValue="Input" />
+        </div>
       );
     default:
       return (

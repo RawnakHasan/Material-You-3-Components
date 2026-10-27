@@ -23,4 +23,10 @@ export const componentList = [
     category: "Feedback",
     description: "Show progress with a morphing Material shape.",
   },
+  {
+    slug: "segmented-buttons",
+    title: "Segmented buttons",
+    category: "Actions",
+    description: "Choose one option from a connected set of equal-priority actions.",
+  },
 ] as const;

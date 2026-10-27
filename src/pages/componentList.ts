@@ -47,4 +47,10 @@ export const componentList = [
     category: "Inputs",
     description: "Toggle a setting between on and off.",
   },
+  {
+    slug: "cards",
+    title: "Cards",
+    category: "Containment",
+    description: "Group related content and actions in a single container.",
+  },
 ] as const;

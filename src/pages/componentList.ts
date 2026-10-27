@@ -59,4 +59,10 @@ export const componentList = [
     category: "Containment",
     description: "Focused, temporary surfaces for critical info or actions.",
   },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    category: "Navigation",
+    description: "Organize content across related views.",
+  },
 ] as const;

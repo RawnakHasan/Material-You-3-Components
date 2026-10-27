@@ -10,6 +10,7 @@ import { Navigate, useParams } from "react-router";
 import SwitchesPage from "@/pages/ComponentsPage/switches";
 import CardsPage from "@/pages/ComponentsPage/cards";
 import DialogsPage from "@/pages/ComponentsPage/dialog";
+import TabsPage from "@/pages/ComponentsPage/tabs";
 
 const pages = {
   buttons: ButtonsPage,
@@ -22,6 +23,7 @@ const pages = {
   switches: SwitchesPage,
   cards: CardsPage,
   dialogs: DialogsPage,
+  tabs: TabsPage,
 } as const;
 
 export function ComponentPage() {

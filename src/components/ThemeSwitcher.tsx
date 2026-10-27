@@ -1,5 +1,6 @@
 import { useTheme } from "@/hooks/useTheme";
 import { SegmentedButton, SegmentedButtonGroup } from "@/components/ui/SegmentedButton";
+import { PaletteMenu } from "@/components/PaletteMenu";
 
 const modes = [
   ["light", "Light"],
@@ -50,9 +51,13 @@ export function ThemeSwitcher() {
   const { theme, setTheme, contrast, setContrast } = useTheme();
 
   return (
-    <div className="flex flex-wrap gap-6">
+    <div className="flex flex-wrap items-end gap-6">
       <Segmented label="Theme" options={modes} value={theme} onChange={setTheme} />
       <Segmented label="Contrast" options={contrasts} value={contrast} onChange={setContrast} />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm text-on-surface-variant">Color</span>
+        <PaletteMenu />
+      </div>
     </div>
   );
 }

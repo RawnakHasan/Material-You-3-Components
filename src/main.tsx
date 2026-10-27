@@ -5,6 +5,7 @@ import "@/css/index.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ComponentsIndex } from "@/pages/Components";
 import { ComponentPage } from "@/pages/ComponentsPage";
+import "@/lib/palette/sync";
 
 const router = createBrowserRouter([
   {

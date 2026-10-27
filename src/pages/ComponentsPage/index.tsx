@@ -12,6 +12,7 @@ import CardsPage from "@/pages/ComponentsPage/cards";
 import DialogsPage from "@/pages/ComponentsPage/dialog";
 import TabsPage from "@/pages/ComponentsPage/tabs";
 import TextFieldsPage from "@/pages/ComponentsPage/text-fields";
+import ProgressIndicatorPage from "@/pages/ComponentsPage/progress-indicator";
 
 const pages = {
   buttons: ButtonsPage,
@@ -26,6 +27,7 @@ const pages = {
   dialogs: DialogsPage,
   tabs: TabsPage,
   "text-fields": TextFieldsPage,
+  "progress-indicators": ProgressIndicatorPage,
 } as const;
 
 export function ComponentPage() {

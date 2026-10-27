@@ -16,6 +16,10 @@ import { Card, CardMedia, CardSubhead, CardTitle } from "@/components/ui/Card";
 import { DialogActions } from "@/components/ui/Dialog";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/Tabs";
 import { TextField } from "@/components/ui/TextField";
+import {
+  CircularProgressIndicator,
+  LinearProgressIndicator,
+} from "@/components/ui/ProgressIndicator";
 
 type ComponentSlug = (typeof componentList)[number]["slug"];
 
@@ -116,6 +120,15 @@ function Preview({ slug }: { slug: ComponentSlug }) {
       return (
         <div className="w-52">
           <TextField variant="outlined" label="Label" defaultValue="Input" />
+        </div>
+      );
+    case "progress-indicators":
+      return (
+        <div className="flex items-center gap-4">
+          <CircularProgressIndicator aria-label="Circular progress preview" value={65} />
+          <div className="w-32">
+            <LinearProgressIndicator aria-label="Linear progress preview" value={65} />
+          </div>
         </div>
       );
     default:

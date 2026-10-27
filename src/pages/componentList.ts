@@ -71,4 +71,10 @@ export const componentList = [
     category: "Inputs",
     description: "Let people enter and edit text, filled or outlined.",
   },
+  {
+    slug: "progress-indicators",
+    title: "Progress Indicators",
+    category: "Feedback",
+    description: "Show the status of an ongoing process, linear or circular.",
+  },
 ] as const;

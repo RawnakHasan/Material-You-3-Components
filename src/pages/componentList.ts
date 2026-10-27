@@ -35,4 +35,10 @@ export const componentList = [
     category: "Inputs",
     description: "Select a value or range from a continuous scale.",
   },
+  {
+    slug: "split-buttons",
+    title: "Split buttons",
+    category: "Actions",
+    description: "A primary action paired with a menu of alternatives.",
+  },
 ] as const;

@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Material You 3 Components</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("vite-ui-theme") || "system";
+          var c = localStorage.getItem("vite-ui-theme-contrast") || "standard";
+          var m =
+            t === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : t;
+          document.documentElement.className = c === "standard" ? m : m + "-" + c + "-contrast";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

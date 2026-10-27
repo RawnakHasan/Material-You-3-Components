@@ -5,4 +5,10 @@ export const componentList = [
     category: "Actions",
     description: "Actions and choices, from filled to outlined.",
   },
+  {
+    slug: "button-groups",
+    title: "Button groups",
+    category: "Actions",
+    description: "Related actions with shared sizing and connected states.",
+  },
 ] as const;

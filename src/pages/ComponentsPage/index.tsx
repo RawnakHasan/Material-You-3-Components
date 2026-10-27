@@ -1,9 +1,11 @@
 import { componentList } from "@/pages/componentList";
+import ButtonGroupPage from "@/pages/ComponentsPage/button-groups";
 import ButtonsPage from "@/pages/ComponentsPage/buttons";
 import { Navigate, useParams } from "react-router";
 
 const pages = {
   buttons: ButtonsPage,
+  "button-groups": ButtonGroupPage,
 } as const;
 
 export function ComponentPage() {

@@ -41,4 +41,10 @@ export const componentList = [
     category: "Actions",
     description: "A primary action paired with a menu of alternatives.",
   },
+  {
+    slug: "switches",
+    title: "Switches",
+    category: "Inputs",
+    description: "Toggle a setting between on and off.",
+  },
 ] as const;

@@ -53,4 +53,10 @@ export const componentList = [
     category: "Containment",
     description: "Group related content and actions in a single container.",
   },
+  {
+    slug: "dialogs",
+    title: "Dialogs",
+    category: "Containment",
+    description: "Focused, temporary surfaces for critical info or actions.",
+  },
 ] as const;

@@ -9,6 +9,7 @@ import { SliderPage } from "@/pages/ComponentsPage/sliders";
 import { Navigate, useParams } from "react-router";
 import SwitchesPage from "@/pages/ComponentsPage/switches";
 import CardsPage from "@/pages/ComponentsPage/cards";
+import DialogsPage from "@/pages/ComponentsPage/dialog";
 
 const pages = {
   buttons: ButtonsPage,
@@ -20,6 +21,7 @@ const pages = {
   "split-buttons": SplitButtonsPage,
   switches: SwitchesPage,
   cards: CardsPage,
+  dialogs: DialogsPage,
 } as const;
 
 export function ComponentPage() {

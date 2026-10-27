@@ -29,4 +29,10 @@ export const componentList = [
     category: "Actions",
     description: "Choose one option from a connected set of equal-priority actions.",
   },
+  {
+    slug: "sliders",
+    title: "Sliders",
+    category: "Inputs",
+    description: "Select a value or range from a continuous scale.",
+  },
 ] as const;

@@ -4,6 +4,7 @@ import ButtonsPage from "@/pages/ComponentsPage/buttons";
 import IconButtonsPage from "@/pages/ComponentsPage/icon-buttons";
 import LoadingIndicatorPage from "@/pages/ComponentsPage/loading-indicator";
 import SegmentedButtonsPage from "@/pages/ComponentsPage/segmented-buttons";
+import { SliderPage } from "@/pages/ComponentsPage/sliders";
 import { Navigate, useParams } from "react-router";
 
 const pages = {
@@ -12,6 +13,7 @@ const pages = {
   "icon-buttons": IconButtonsPage,
   "loading-indicator": LoadingIndicatorPage,
   "segmented-buttons": SegmentedButtonsPage,
+  sliders: SliderPage,
 } as const;
 
 export function ComponentPage() {
